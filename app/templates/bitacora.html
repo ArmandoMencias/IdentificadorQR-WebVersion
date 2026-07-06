@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Bitácora de Accesos</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="{{ url_for('web.admin') }}">
+                <i class="bi bi-qr-code-scan"></i>
+                Admin Panel
+            </a>
+            <div class="d-flex">
+                <a href="{{ url_for('web.ver_bitacora') }}" class="btn btn-primary me-2">
+                    <i class="bi bi-book-fill"></i>
+                    Bitácora
+                </a>
+                <a href="{{ url_for('web.scanner') }}" class="btn btn-dark me-2" target="_blank">
+                    <i class="bi bi-camera-video-fill"></i>
+                    Lector QR
+                </a>
+                <a href="{{ url_for('web.logout') }}" class="btn btn-danger">
+                    <i class="bi bi-box-arrow-right"></i>
+                    Logout
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-5">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">
+                    <i class="bi bi-clock-history"></i>
+                    Auditoría de Accesos en Tiempo Real
+                </h5>
+                <div class="table-responsive mt-4">
+                    <table class="table table-hover align-middle">
+                        <thead>
+                            <tr>
+                                <th># ID Log</th>
+                                <th>Fecha y Hora (UTC)</th>
+                                <th>Empleado</th>
+                                <th>Área Destino</th>
+                                <th>Estatus</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for registro in registros %}
+                            <tr>
+                                <td>{{ registro.id }}</td>
+                                <td>{{ registro.fecha_hora.strftime('%Y-%m-%d %H:%M:%S') }}</td>
+                                <td>{{ registro.empleado.nombre }}</td>
+                                <td>{{ registro.departamento_destino }}</td>
+                                <td>
+                                    {% if 'Permitido' in registro.estatus %}
+                                    <span class="badge bg-success">{{ registro.estatus }}</span>
+                                    {% else %}
+                                    <span class="badge bg-danger">{{ registro.estatus }}</span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            {% else %}
+                            <tr>
+                                <td colspan="5" class="text-center text-muted py-5">
+                                    <i class="bi bi-x-circle-fill fs-1"></i>
+                                    <p class="mt-2">No hay registros de acceso todavía.</p>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/bitacora.js') }}"></script>
+</body>
+
+</html>

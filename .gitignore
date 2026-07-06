@@ -1,0 +1,12 @@
+# Virtual Environment
+venv/
+
+# Byte-code
+__pycache__/
+*.pyc
+
+# Database
+credenciales.db
+
+# Environment variables
+.env
