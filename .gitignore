@@ -10,3 +10,6 @@ credenciales.db
 
 # Environment variables
 .env
+
+#carpetas
+app/static/uploads/
